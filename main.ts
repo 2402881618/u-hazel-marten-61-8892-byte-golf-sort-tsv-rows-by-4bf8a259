@@ -1,0 +1,5 @@
+let f=require('fs'),{MAKEFUN_INPUT_DIR:i='/input',MAKEFUN_OUTPUT_DIR:o='/output'}=process.env,[n]=f.readdirSync(i)
+let r=f.readFileSync(i+'/'+n,'utf8').split`\n`,k=r=>r.split`\t`[1].replace(/\d+/g,m=>m.padStart(99,0))
+r.pop()
+r.sort((a,b)=>(a=k(a))<(b=k(b))?-1:a>b)
+f.writeFileSync(o+'/'+n.slice(0,-2)+'out',r.join`\n`+'\n')
